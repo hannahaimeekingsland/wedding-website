@@ -1,0 +1,339 @@
+/* ------------------------------------------------------------------
+   Design tokens
+   Soft autumn palette to match the flowers and tableware:
+   cream base, sage and forest green, soft pink, burnt orange,
+   with small touches of gold and silver.
+   ------------------------------------------------------------------ */
+:root {
+  --paper: #F8F3E6;       /* cream, as in the template */
+  --paper-deep: #EEE5D2;
+  --card: #FCF9F1;
+  --ink: #3B3A30;         /* warm charcoal: text and line drawings */
+  --ink-soft: #69634F;
+  --sage: #8F9A78;        /* the template's green */
+  --forest: #4F5F45;
+  --rose: #D8A7A1;        /* soft pink */
+  --rose-tint: #F2E0DA;
+  --clay: #B8794F;        /* burnt orange / soft brown */
+  --gold: #B79A5B;
+  --gold-soft: #DCCDA6;
+  --silver: #B4B5AE;
+
+  /* Which colour belongs to which day */
+  --city: var(--rose);    /* Wednesday, Barcelona */
+  --sea: var(--clay);     /* Thursday, Sitges */
+  --vine: var(--sage);    /* Friday, Mas Palou */
+
+  --hand: "Gamja Flower Wedding", "Comic Neue", "Segoe Print", sans-serif;
+
+  /* Gamja Flower has a small x-height, so the scale runs large */
+  --s-1: 0.9rem;
+  --s0: 1rem;
+  --s1: 1.3rem;
+  --s2: 1.7rem;
+  --s3: 2.2rem;
+  --s4: 2.9rem;
+
+  --measure: 60ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 125%; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--hand);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration-color: var(--sage); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--clay); }
+:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3, h4 { font-weight: 400; line-height: 1.1; margin: 0; }
+h2 { font-size: var(--s4); }
+h3 { font-size: var(--s2); color: var(--forest); }
+p { margin: 0 0 0.9em; max-width: var(--measure); }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 100; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ------------------------------------------------------------ Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: .6rem var(--gutter);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--gold-soft);
+}
+.monogram { font-size: var(--s2); color: var(--gold); text-decoration: none; white-space: nowrap; }
+nav { margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
+nav ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; }
+nav a {
+  display: block; padding: .3rem .8rem; border-radius: 999px;
+  text-decoration: none; white-space: nowrap; font-size: var(--s0);
+}
+nav a:hover { background: var(--paper-deep); }
+nav a[aria-current="page"] { background: var(--sage); color: var(--paper); }
+nav a.nav-rsvp:not([aria-current="page"]) { box-shadow: inset 0 0 0 2px var(--sage); }
+
+/* Language switcher, top right */
+#lang-slot { flex: none; }
+.lang { display: flex; border: 2px solid var(--gold-soft); border-radius: 999px; padding: 2px; }
+.lang button {
+  font: inherit; font-size: var(--s-1); letter-spacing: .06em; cursor: pointer;
+  background: none; border: 0; border-radius: 999px; padding: .15rem .6rem; color: var(--ink-soft);
+}
+.lang button[aria-pressed="true"] { background: var(--gold); color: var(--paper); }
+.lang button:not([aria-pressed="true"]):hover { color: var(--ink); background: var(--paper-deep); }
+
+/* ------------------------------------------------------------ Panels */
+main, main:focus, main:focus-visible { outline: none; }
+.panel { padding: clamp(2rem, 6vw, 4rem) var(--gutter) 5rem; max-width: 68rem; margin: 0 auto; }
+.panel[hidden] { display: none; }
+
+/* Page title in a sage oval, like the template's "Wedding Updates" */
+.panel-head { text-align: center; margin-bottom: 3rem; }
+.blob {
+  display: inline-block;
+  background: var(--sage); color: var(--paper);
+  border-radius: 50%;
+  padding: 1.1em 2.6em 1.25em;
+  transform: rotate(-3deg);
+}
+.blob h2 { font-size: clamp(2.4rem, 7vw, 3.6rem); }
+.illo { color: var(--ink); }
+.illo-head { width: min(100%, 26rem); margin: -0.5rem auto 0; }
+.lede { font-size: var(--s1); color: var(--ink-soft); margin: 1.25rem auto 0; max-width: 40ch; }
+
+/* -------------------------------------------------------------- Home */
+.hero { text-align: center; }
+.blob-hero {
+  display: block;
+  width: calc(100% + 12rem);
+  margin: 1rem -6rem 0;
+  padding: clamp(2.2rem, 6vw, 4rem) 1rem;
+  transform: rotate(-4deg);
+}
+/* English roses tucked into the oval (Hannah's favourite flower) */
+.blob-hero { position: relative; }
+.blob-hero .names { position: relative; z-index: 1; }
+.hero-rose { position: absolute; pointer-events: none; height: auto; }
+.hero-rose-l { width: clamp(7rem, 21vw, 16.5rem); left: calc(6rem + 1%); bottom: 2%; }
+.hero-rose-r { width: clamp(5rem, 14vw, 11.5rem); right: calc(6rem + 2%); top: 4%; }
+.names { font-size: clamp(3.2rem, 11vw, 7.5rem); line-height: .95; }
+.names .amp { font-size: .6em; color: var(--rose-tint); }
+.hero-date { font-size: clamp(1.5rem, 5.5vw, 2.2rem); margin: 2.5rem auto 0; color: var(--forest); }
+.illo-hero { width: min(100%, 34rem); margin: .5rem auto 0; }
+.hero-welcome { font-size: var(--s1); max-width: 38ch; margin: 1.5rem auto 0; }
+
+.route {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  list-style: none; padding: 2.5rem 0 0; margin: 3rem 0 0;
+  border-top: 1px solid var(--gold-soft);
+}
+.route a { display: block; text-decoration: none; border-radius: var(--radius); padding: .5rem; }
+.route a:hover { background: var(--card); }
+.illo-stop { width: 100%; max-width: 15rem; margin: 0 auto .5rem; }
+.stop-place { display: inline-flex; align-items: center; gap: .45rem; font-size: var(--s2); }
+.stop-place::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); }
+.stop-what { display: block; font-size: var(--s1); }
+.stop-when { display: block; color: var(--ink-soft); }
+
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.5rem; margin-top: 3rem; }
+.countdown { color: var(--ink-soft); font-size: var(--s1); }
+
+.c-city { --c: var(--city); }
+.c-sea  { --c: var(--sea); }
+.c-vine { --c: var(--vine); }
+
+/* ----------------------------------------------------------- Buttons */
+.btn {
+  display: inline-block; font: inherit; font-size: var(--s1);
+  background: var(--forest); color: var(--paper);
+  border: 0; border-radius: 999px; padding: .55rem 1.8rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--clay); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn-quiet {
+  font: inherit; background: none; border: 0; padding: .25rem 0; cursor: pointer;
+  color: var(--forest); text-decoration: underline; text-decoration-color: var(--sage);
+  text-decoration-thickness: 2px; text-underline-offset: .2em;
+}
+
+/* ---------------------------------------------------------- About us */
+.story { display: grid; gap: 3.5rem; }
+.chapter { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.5rem; align-items: center; }
+.chapter.flip { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.chapter.flip .photo { order: 2; }
+.chapter-text h3 { margin-bottom: .75rem; text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 3px; text-underline-offset: .2em; }
+.photo { margin: 0; }
+.photo img, .photo-ph {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 999px 999px var(--radius) var(--radius);   /* arched, like a masia doorway */
+}
+.photo-ph {
+  display: grid; place-items: center;
+  background: var(--card); border: 2px dashed var(--sage); color: var(--sage);
+  font-size: var(--s1);
+}
+.photo figcaption { color: var(--ink-soft); margin-top: .5rem; font-size: var(--s-1); }
+/* Photo strip that drifts slowly left, edge to edge */
+.gallery-wrap { margin-top: 4.5rem; }
+.gallery {
+  --g-size: 12rem;     /* photo diameter */
+  --g-gap: 1.5rem;
+  --dur: 60s;          /* set by main.js from gallerySpeed */
+  width: 100vw; margin-left: calc(50% - 50vw);
+  overflow: hidden; padding: .25rem 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.gallery-track { display: flex; width: max-content; animation: gallery-scroll var(--dur) linear infinite; }
+.g-item { flex: none; width: var(--g-size); margin-right: var(--g-gap); }
+.gallery:hover .gallery-track,
+.gallery.paused .gallery-track { animation-play-state: paused; }
+@keyframes gallery-scroll { to { transform: translateX(-50%); } }
+/* Visitors who prefer less motion get a still row they can scroll by hand */
+.gallery.still { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+.gallery.still .gallery-track { animation: none; padding: 0 var(--gutter); }
+.gallery-toggle { display: block; margin: 1rem auto 0; font-size: var(--s-1); }
+.photo-sq img, .photo-sq .photo-ph { aspect-ratio: 1; border-radius: 50%; }
+
+/* ------------------------------------------------------- The weekend */
+.events { display: grid; }
+.event {
+  display: grid; grid-template-columns: minmax(12rem, 17rem) 1fr; gap: 1rem 3rem;
+  padding: 2.5rem 0 2.5rem 1.5rem;
+  border-left: 5px solid var(--c);
+}
+.event + .event { border-top: 1px solid var(--gold-soft); }
+.event-when .day { font-size: var(--s3); display: block; }
+.event-when .date { color: var(--ink-soft); font-size: var(--s1); }
+.illo-event { width: 100%; margin-top: 1rem; }
+.event-place { color: var(--ink-soft); margin-bottom: .2rem; display: flex; align-items: center; gap: .45rem; }
+.event-place::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); }
+.event h3 { margin-bottom: .9rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1.25rem; margin: 1rem 0 0; }
+.facts dt { color: var(--ink-soft); }
+.facts dd { margin: 0; }
+
+/* ----------------------------------------------------- Getting there */
+.travel { display: grid; gap: 2.25rem; max-width: 44rem; margin: 0 auto; }
+.travel h3 { margin-bottom: .4rem; }
+.travel .highlight {
+  background: #E8EADB; border-radius: var(--radius);
+  padding: 1.25rem 1.5rem; border: 2px solid var(--sage);
+}
+.hotels { list-style: none; padding: 0; margin: .5rem 0 0; }
+.hotels li { padding: .5rem 0; border-top: 1px solid var(--gold-soft); }
+
+/* --------------------------------------------------------- Barcelona */
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 3rem 4rem; }
+.illo-group { width: min(100%, 16rem); margin-bottom: .5rem; }
+.group h3 { margin-bottom: .75rem; }
+.group dl { margin: 0; }
+.group dt { margin-top: .9rem; font-size: var(--s1); }
+.group dd { margin: .1rem 0 0; color: var(--ink-soft); max-width: 44ch; }
+.tips {
+  margin: 4rem auto 0; max-width: 44rem;
+  background: var(--rose-tint); border-radius: var(--radius); padding: 1.5rem 1.75rem;
+}
+.tips h3 { margin-bottom: .6rem; }
+.tips ul { padding-left: 1.1rem; margin: 0; }
+.tips li { margin-bottom: .4rem; }
+
+/* --------------------------------------------------------------- FAQ */
+.faq { max-width: 44rem; margin: 0 auto; }
+.faq details { border-top: 1px solid var(--gold-soft); }
+.faq details:last-child { border-bottom: 1px solid var(--gold-soft); }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 1rem 2.25rem 1rem 0; position: relative;
+  font-size: var(--s1); color: var(--forest);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: .25rem; top: .8rem; font-size: var(--s2); line-height: 1; color: var(--clay); }
+.faq details[open] summary::after { content: "–"; }
+.faq .answer { padding-bottom: 1.1rem; }
+
+/* -------------------------------------------------------------- RSVP */
+.rsvp { max-width: 44rem; margin: 0 auto; }
+.notice {
+  background: var(--rose-tint); border-radius: var(--radius);
+  padding: .9rem 1.25rem; margin-bottom: 2rem;
+}
+form fieldset { border: 0; padding: 0; margin: 0 0 2.5rem; }
+form legend { font-size: var(--s2); color: var(--forest); padding: 0; margin-bottom: .9rem; }
+.field { display: grid; gap: .3rem; margin-bottom: 1.1rem; }
+.hint { color: var(--ink-soft); font-size: var(--s-1); }
+input[type="text"], input[type="email"], textarea {
+  font: inherit; color: var(--ink); background: var(--card);
+  border: 2px solid #D9CFBA; border-radius: var(--radius); padding: .5rem .85rem; width: 100%;
+}
+input:focus-visible, textarea:focus-visible { outline: 3px solid var(--sage); outline-offset: 1px; border-color: var(--forest); }
+textarea { min-height: 6rem; resize: vertical; }
+.choice-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.choice {
+  display: flex; align-items: center; gap: .6rem; cursor: pointer;
+  border: 2px solid #D9CFBA; border-radius: 999px; padding: .4rem 1.1rem; background: var(--card);
+}
+.choice:has(input:checked) { border-color: var(--forest); background: #E8EADB; }
+.choice input { accent-color: var(--forest); width: 1.05rem; height: 1.05rem; margin: 0; }
+
+.guest {
+  border: 2px solid #D9CFBA; border-radius: var(--radius); background: var(--card);
+  padding: 1.1rem 1.25rem .4rem; margin-bottom: 1rem;
+}
+.guest-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .6rem; }
+.guest-head h4 { font-size: var(--s1); color: var(--forest); }
+.checks { display: grid; gap: .45rem; margin: .2rem 0 0; }
+.checks label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
+.checks input { accent-color: var(--forest); width: 1.05rem; height: 1.05rem; margin: .3rem 0 0; flex: none; }
+.checks .dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); flex: none; margin-top: .45rem; }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-error { color: #9C4A2E; }
+.form-done { padding: 2rem 0; text-align: center; }
+.form-done p { margin-left: auto; margin-right: auto; }
+.form-done h3 { margin-bottom: .75rem; }
+.form-done pre { text-align: left; font-size: .7rem; white-space: pre-wrap; background: var(--card); padding: 1rem; border-radius: var(--radius); }
+[data-when-attending][hidden] { display: none; }
+
+/* ------------------------------------------------------------ Footer */
+.site-footer p { margin: 0 auto .25rem; }
+.site-footer {
+  padding: 2.5rem var(--gutter) 3rem; color: var(--ink-soft);
+  border-top: 1px solid var(--gold-soft); text-align: center;
+}
+
+/* ------------------------------------------------------------ Mobile */
+@media (max-width: 760px) {
+  .site-header { gap: .75rem; }
+  nav { mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  nav ul { padding-right: 2rem; }
+  .blob-hero { width: calc(100% + 6rem); margin: 1rem -3rem 0; }
+  .hero-rose-l { width: 6.2rem; left: 11%; bottom: -22%; }
+  .hero-rose-r { width: 4.8rem; right: 12%; top: -14%; }
+  .route { grid-template-columns: 1fr; }
+  .illo-stop { max-width: 13rem; }
+  .chapter, .chapter.flip { grid-template-columns: 1fr; gap: 1.25rem; }
+  .chapter.flip .photo { order: 0; }
+  .chapter .photo { max-width: 20rem; }
+  .gallery { --g-size: 8.5rem; --g-gap: 1rem; }
+  .event { grid-template-columns: 1fr; gap: .5rem; padding-left: 1.1rem; }
+  .illo-event { max-width: 15rem; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: .6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
