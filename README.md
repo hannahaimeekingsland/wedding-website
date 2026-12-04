@@ -1,5 +1,10 @@
 # Hannah & Enrique: wedding website
 
+**To change text or add photos, see [EDITING_GUIDE.md](EDITING_GUIDE.md).**
+
+> Branch `hannah-design`: sage green, burgundy and ivory design with calligraphy-script titles
+> (Pinyon Script + Cormorant Garamond). Content is shared with the other branches.
+
 Static site (plain HTML/CSS/JS, no build step). Double-click `index.html` to preview.
 To publish, upload the whole folder to any static host.
 
@@ -33,7 +38,7 @@ link (e.g. `…/#rsvp`), so you can send guests straight to the RSVP.
 - RSVP replies always use English column names in the sheet, with a `Language` column (en/es),
   so replies in both languages line up in the same columns.
 
-## Design notes
+## Design notes (enrique-design; this branch is described in CLAUDE.md under "hannah-design")
 - **Font:** Gamja Flower, the closest free match to the reference template's handwriting
   (same looped "g"). It has no accented letters, so à è é í ï ò ó ú ü ç ñ ¿ ¡ were added
   by composing its own letters and accent strokes, and it is renamed "Gamja Flower Wedding"

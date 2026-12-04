@@ -13,76 +13,137 @@
   let current = "home";
 
   // A line drawing by key (see content.js → illustrations). Decorative unless `labelled`.
-  function illo(key, cls, labelled) {
+  // tone "cream" uses the light-line version for dark (burgundy / green) backgrounds.
+  function illo(key, cls, labelled, tone) {
     const D = key && S.illustrations[key];
     if (!D) return "";
-    return `<img class="illo ${cls || ""}" src="${D.src}" alt="${labelled ? t(D.alt) : ""}" loading="lazy">`;
+    const src = tone === "cream" ? D.src.replace("illustrations/", "illustrations/cream/") : D.src;
+    return `<img class="illo ${cls || ""}" src="${src}" alt="${labelled ? t(D.alt) : ""}" loading="lazy">`;
+  }
+
+  // Wax seal with the couple's initials.
+  const seal = (cls) => `<div class="seal ${cls || ""}" aria-hidden="true"><span>${S.couple.partner1[0]}</span><span class="amp">&amp;</span><span>${S.couple.partner2[0]}</span></div>`;
+
+  // The portrait drawing (or the wax seal if content.js says emblem: "seal").
+  // No class: the big one on the Home banner. "emblem-sm": small, in a round paper frame.
+  function emblem(cls) {
+    if (S.emblem === "seal") return seal(cls ? cls.replace("emblem-sm", "seal-sm") : "");
+    const P = S.portrait;
+    return `<div class="emblem ${cls || ""}"${cls ? ' aria-hidden="true"' : ""}><img src="${P.src}" alt="${cls ? "" : t(P.alt)}"></div>`;
   }
 
   // Photo, or a placeholder frame if no file has been set yet.
-  function photo(src, caption, cls, eager) {
+  // `focus` (e.g. "50% 30%") picks which part of the photo stays in view when it is cropped.
+  function photo(src, caption, cls, eager, focus, decorative) {
     caption = t(caption);
+    const alt = decorative ? "" : (caption || I.ui.photoAlt);
+    const pos = focus ? ` style="object-position:${focus}"` : "";
     const inner = src
-      ? `<img src="${src}" alt="${caption || ""}" loading="${eager ? "eager" : "lazy"}">`
+      ? `<img src="${src}" alt="${alt}" loading="${eager ? "eager" : "lazy"}"${pos}>`
       : `<div class="photo-ph"><span>${I.ui.photo}</span></div>`;
     return `<figure class="photo ${cls || ""}">${inner}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
   }
 
+  // Wide photo across the page (content.js → tabPhotos).
+  function photoBand(id) {
+    const p = S.tabPhotos && S.tabPhotos[id];
+    if (!p || !p.src) return "";
+    return `<figure class="photo-band"><img src="${p.src}" alt="" loading="lazy" style="object-position:${p.focus || "50% 50%"}"></figure>`;
+  }
+
   const head = (id, intro) => `
     <header class="panel-head">
-      <div class="blob"><h2>${I.ui.titles[id]}</h2></div>
+      <h2 class="script-title">${I.ui.titles[id]}</h2>
+      <span class="flourish" aria-hidden="true"></span>
       ${illo(S.tabIllustrations[id], "illo-head", true)}
       ${intro ? `<p class="lede">${intro}</p>` : ""}
     </header>`;
 
   // ------------------------------------------------------------ Home
   function home() {
+    const u = I.ui;
     const stops = S.events.map(e => `
       <li class="c-${e.color}">
         <a href="#weekend" data-event="${e.id}">
-          ${illo(e.illustration, "illo-stop")}
+          <span class="oval">${illo(e.illustration, "illo-stop", false, "cream")}</span>
           <span class="stop-place">${t(e.place).split(",")[0]}</span>
-          <span class="stop-what">${t(e.title)}</span>
           <span class="stop-when">${t(e.day)} ${t(e.date)}</span>
+          <span class="stop-what">${t(e.title)}</span>
         </a>
       </li>`).join("");
     return `
-      <div class="hero">
-        <div class="blob blob-hero">
-          ${S.home.roses ? `
-          <img class="hero-rose hero-rose-l" src="assets/img/decor/roses-left-${S.home.roses}.svg" alt="">
-          <img class="hero-rose hero-rose-r" src="assets/img/decor/roses-right-${S.home.roses}.svg" alt="">` : ""}
-          <h1 class="names">${S.couple.partner1}<br><span class="amp">&amp;</span> ${S.couple.partner2}</h1>
-        </div>
+      <section class="hero band band-kraft${S.home.roses ? " has-roses" : ""}">
+        ${S.home.roses ? `
+        <img class="hero-rose hero-rose-l" src="assets/img/decor/roses-left-${S.home.roses}.svg" alt="">
+        <img class="hero-rose hero-rose-r" src="assets/img/decor/roses-right-${S.home.roses}.svg" alt="">` : ""}
+        ${emblem()}
+        <h1 class="names">${S.couple.partner1} <span class="amp">&amp;</span> ${S.couple.partner2}</h1>
         <p class="hero-date">${t(S.dateLabel)}</p>
-        ${illo(S.tabIllustrations.home, "illo-hero", true)}
+        <p class="countdown" id="countdown"></p>
+      </section>
+      <section class="intro">
         <p class="hero-welcome">${t(S.home.welcome)}</p>
-        <ol class="route" aria-label="${I.ui.tabs.weekend}">${stops}</ol>
-        <div class="hero-actions">
-          <a class="btn" href="#rsvp">${I.ui.rsvpButton}</a>
-          <span class="countdown" id="countdown"></span>
+        ${illo(S.tabIllustrations.home, "illo-hero", true)}
+      </section>
+      ${photoBand("home")}
+      <section class="band band-burgundy route-band">
+        <h2 class="script-title">${u.tabs.weekend}</h2>
+        <ol class="route">${stops}</ol>
+      </section>
+      <section class="band band-sage rsvp-cta">
+        <div class="card">
+          ${emblem("emblem-sm")}
+          <p class="script-title">${u.rsvpCard}</p>
+          <p>${t(S.rsvp.deadline) ? u.rsvpBy(t(S.rsvp.deadline)) : u.rsvpIntro}</p>
+          <a class="btn" href="#rsvp">${u.rsvpButton}</a>
         </div>
-      </div>`;
+      </section>`;
   }
 
   // -------------------------------------------------------- About us
+  // Cities under a chapter (content.js → about.story[…].places), joined by a line in order.
+  function places(list) {
+    if (!list || !list.length) return "";
+    return `<ol class="places">${list.map(p => {
+      const photos = (p.photos || []).filter(x => x !== undefined).slice(0, 3)
+        .map(x => (typeof x === "string" ? { src: x } : x))
+        .map(x => photo(x.src, "", "photo-sq", false, x.focus)).join("");
+      return `
+      <li class="place">
+        <div class="place-text">
+          <h4 class="place-name">${t(p.name)}</h4>
+          ${t(p.years) ? `<p class="place-years">${t(p.years)}</p>` : ""}
+          <p>${t(p.text)}</p>
+        </div>
+        ${photos ? `<div class="place-photos">${photos}</div>` : ""}
+      </li>`;
+    }).join("")}</ol>`;
+  }
+
   function about() {
     const A = S.about;
     const chapters = A.story.map((c, i) => `
       <article class="chapter ${i % 2 ? "flip" : ""}">
-        ${photo(c.image, c.caption)}
+        ${photo(c.image, c.caption, "", false, c.focus)}
         <div class="chapter-text">
           <h3>${t(c.title)}</h3>
           <p>${t(c.text)}</p>
         </div>
-      </article>`).join("");
+      </article>${places(c.places)}`).join("");
     // The strip's photos are filled in by setupGallery() below.
     const gallery = A.gallery.length ? `
       <div class="gallery-wrap">
         <div class="gallery"><div class="gallery-track"></div></div>
         <button type="button" class="btn-quiet gallery-toggle" aria-pressed="false"></button>
       </div>` : "";
-    return head("about", t(A.intro)) + `<div class="story">${chapters}</div>${gallery}`;
+    const so = A.signoff;
+    const signoff = so && so.image ? `
+      <div class="signoff">
+        ${photo(so.image, "", "", false, so.focus)}
+        ${t(so.text) ? `<p class="signoff-text">${t(so.text)}</p>` : ""}
+        <p class="signoff-names">${S.couple.partner1} <span class="amp">&amp;</span> ${S.couple.partner2}</p>
+      </div>` : "";
+    return head("about", t(A.intro)) + `<div class="story">${chapters}</div>${signoff}${gallery}`;
   }
 
   // ----------------------------------------------------- The weekend
@@ -93,7 +154,7 @@
         <div class="event-when">
           <span class="day">${t(e.day)}</span>
           <span class="date">${t(e.date)}</span>
-          ${illo(e.illustration, "illo-event", true)}
+          ${illo(e.illustration, "illo-event", true, "cream")}
         </div>
         <div class="event-body">
           <p class="event-place">${t(e.place)}</p>
@@ -106,7 +167,7 @@
           </dl>
         </div>
       </article>`).join("");
-    return head("weekend", u.weekendIntro) + `<div class="events">${rows}</div>`;
+    return head("weekend", u.weekendIntro) + `<div class="band band-burgundy"><div class="events timeline">${rows}</div></div>`;
   }
 
   // --------------------------------------------------- Getting there
@@ -134,7 +195,7 @@
       </section>`).join("");
     return head("barcelona", t(B.intro)) +
       `<div class="groups">${groups}</div>
-       <section class="tips"><h3>${I.ui.goodToKnow}</h3><ul>${B.tips.map(x => `<li>${t(x)}</li>`).join("")}</ul></section>`;
+       <section class="tips band band-burgundy"><h3>${I.ui.goodToKnow}</h3><ul>${B.tips.map(x => `<li>${t(x)}</li>`).join("")}</ul></section>`;
   }
 
   // ------------------------------------------------------------- FAQ
@@ -145,9 +206,38 @@
 
   // ------------------------------------------------------------ RSVP
   // The form itself is built by rsvp.js.
+  // Open envelope at the top of the RSVP page: the "Kindly reply" card rises out of it.
+  // Drawn here (not as an image file) so the Mas Palou drawing can line the flap.
+  // Coordinates use a 600 × 660 box: flap 0–262, envelope body 262–660.
+  function envelope(intro) {
+    const liner = "M44 262 L292 50 Q300 43 308 50 L556 262 Z";
+    return `
+    <div class="envelope">
+      <svg class="env-back" viewBox="0 0 600 660" aria-hidden="true">
+        <defs><clipPath id="env-liner"><path d="${liner}"/></clipPath></defs>
+        <path class="env-flap" d="M6 262 L282 24 Q300 8 318 24 L594 262 Z"/>
+        <path class="env-liner" d="${liner}"/>
+        <image href="${S.illustrations.masPalou.src}" x="150" y="28" width="300" height="200" clip-path="url(#env-liner)" opacity=".7"/>
+        <rect class="env-inside" x="0" y="262" width="600" height="398"/>
+      </svg>
+      <div class="env-card">
+        <h2 class="script-title">${I.ui.rsvpCard}</h2>
+        <span class="flourish" aria-hidden="true"></span>
+        <p>${intro}</p>
+      </div>
+      <svg class="env-front" viewBox="0 0 600 660" aria-hidden="true">
+        <path class="env-side" d="M0 262 L300 520 L0 660 Z"/>
+        <path class="env-side env-side-r" d="M600 262 L300 520 L600 660 Z"/>
+        <path class="env-bottom" d="M0 660 L300 484 L600 660 Z"/>
+      </svg>
+      ${emblem("emblem-sm env-seal")}
+    </div>`;
+  }
+
   function rsvp() {
     const d = t(S.rsvp.deadline);
-    return head("rsvp", d ? I.ui.rsvpBy(d) : I.ui.rsvpIntro) + `<div class="rsvp" id="rsvp-root"></div>`;
+    return envelope(d ? I.ui.rsvpBy(d) : I.ui.rsvpIntro) +
+      `<div class="band band-sage rsvp-band"><div class="letter"><div class="rsvp" id="rsvp-root"></div></div></div>`;
   }
 
   // ------------------------------------------- Scrolling photo strip
@@ -159,7 +249,7 @@
   function setupGallery() {
     const g = document.querySelector(".gallery");
     if (!g) return;
-    const srcs = S.about.gallery;
+    const srcs = S.about.gallery.map(g => (typeof g === "string" ? { src: g } : g));
     const still = reducedMotion.matches;
     const cs = getComputedStyle(g);
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -167,7 +257,7 @@
     const step = px(cs.getPropertyValue("--g-size")) + px(cs.getPropertyValue("--g-gap"));
     const reps = still ? 1 : Math.max(1, Math.ceil(Math.max(window.innerWidth, 1200) / (srcs.length * step)));
     const unit = [];
-    for (let r = 0; r < reps; r++) srcs.forEach(src => unit.push(photo(src, "", "photo-sq", true)));
+    for (let r = 0; r < reps; r++) srcs.forEach(g => unit.push(photo(g.src, "", "photo-sq", false, g.focus, true)));
     const item = (h, hidden) => `<div class="g-item"${hidden ? ' aria-hidden="true"' : ""}>${h}</div>`;
     g.querySelector(".gallery-track").innerHTML =
       unit.map((h, i) => item(h, i >= srcs.length)).join("") +
@@ -205,14 +295,18 @@
       `<ul>${TABS.map(id => `<li><a href="#${id}" data-tab="${id}" class="${id === "rsvp" ? "nav-rsvp" : ""}">${u.tabs[id]}</a></li>`).join("")}</ul>`;
     document.getElementById("lang-slot").innerHTML = langSwitch();
     main.innerHTML = TABS.map(id =>
-      `<section class="panel panel-${id}" id="panel-${id}" aria-labelledby="tab-title-${id}" hidden>${builders[id]()}</section>`).join("");
+      `<section class="panel panel-${id}" id="panel-${id}" aria-labelledby="tab-title-${id}" hidden>${builders[id]()}${id === "home" ? "" : photoBand(id)}</section>`).join("");
     TABS.forEach(id => {
       const h = document.querySelector(`#panel-${id} h1, #panel-${id} h2`);
       if (h) h.id = `tab-title-${id}`;
     });
     document.getElementById("footer").innerHTML =
-      `<p>${S.couple.partner1} &amp; ${S.couple.partner2}, ${t(S.dateLabel)}</p>
-       <p>${u.questions} <a href="mailto:${S.contactEmail}">${S.contactEmail}</a></p>`;
+      `${emblem("emblem-sm")}
+       <p class="footer-names">${S.couple.partner1} <span class="amp">&amp;</span> ${S.couple.partner2}</p>
+       <p class="footer-date">${t(S.dateLabel)}</p>
+       <p>${u.questions} <a href="mailto:${S.contactEmail}">${S.contactEmail}</a></p>
+       ${S.photoCredit && S.photoCredit.name ? `<p class="footer-credit">${u.photosBy} ${S.photoCredit.url
+         ? `<a href="${S.photoCredit.url}" target="_blank" rel="noopener">${S.photoCredit.name}</a>` : S.photoCredit.name}</p>` : ""}`;
     if (window.mountRSVP) window.mountRSVP(document.getElementById("rsvp-root"));
     setupGallery();
     tick();

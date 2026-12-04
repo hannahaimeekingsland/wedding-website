@@ -18,6 +18,18 @@ window.SITE = {
 
   contactEmail: "enrique.hannah.wedding@gmail.com",
 
+  // The drawing of the two of you, used as the site's emblem: big on the Home banner,
+  // and small (in a round paper frame) on the RSVP card, the RSVP letter and the footer.
+  // Set emblem to "seal" to go back to the wax seal with your initials.
+  emblem: "portrait",
+  portrait: {
+    src: "assets/img/portrait/portrait.png",
+    alt: { en: "Drawing of Hannah and Enrique", es: "Dibujo de Hannah y Enrique" },
+  },
+
+  // Engagement photos. Credit line in the footer ("" for no credit line).
+  photoCredit: { name: "Maria Photography", url: "https://mariaphotography.com.au" },
+
   // Languages offered in the switcher. The first one is the default.
   languages: [
     { code: "en", label: "EN", name: "English" },
@@ -44,10 +56,25 @@ window.SITE = {
     rsvp: "",
   },
 
+  // A wide photo across the whole page on each tab (files in images/photos/). "" for none.
+  // On Home it sits under the welcome text; on the other tabs it closes the page.
+  // `focus` chooses which part survives the crop: "50% 50%" is the centre,
+  // "50% 20%" keeps the top, "50% 80%" the bottom, "30% 50%" the left.
+  tabPhotos: {
+    home:            { src: "images/photos/mg-4678.jpg", focus: "47% 55%" },
+    about:           "",
+    weekend:         { src: "images/photos/mg-4417.jpg", focus: "50% 60%" },
+    "getting-there": { src: "images/photos/mg-4505.jpg", focus: "50% 45%" },
+    barcelona:       "",
+    faq:             { src: "images/photos/mg-4696.jpg", focus: "52% 45%" },
+    rsvp:            { src: "images/photos/mg-4443.jpg", focus: "55% 65%" },
+  },
+
   // ---------------------------------------------------------------- Home
   home: {
-    // English roses in the green oval: "colour" (pink with green leaves), "outline" (line drawing only) or "" (none)
-    roses: "colour",
+    // English roses on the top banner: "burgundy", "colour" (pink), "outline" (line drawing) or "" (none).
+    // Switched off for now; the rose files stay in assets/img/decor/ for later.
+    roses: "",
     welcome: {
       en: "We're getting married in Catalonia, and we'd love you to make a long weekend of it: " +
           "dinner in Barcelona, a day by the sea in Sitges, then the wedding among the vineyards of the Penedès.",
@@ -59,22 +86,65 @@ window.SITE = {
   // -------------------------------------------------------- About us
   about: {
     intro: { en: "A little about us, and how we got here.", es: "Un poco sobre nosotros y cómo hemos llegado hasta aquí." },
-    // Each chapter gets a photo. Put photos in images/story/ and set `image`.
-    // Leave `image` empty to show a placeholder frame.
+    // Each chapter gets a photo in an oval frame. Put photos in images/story/ and set `image`.
+    // `focus` works as in tabPhotos above. Leave `image` empty to show a placeholder frame.
     story: [
-      { title: { en: "How we met", es: "Cómo nos conocimos" },
+      { title: { en: "Our story", es: "Nuestra historia" },
         text: { en: "TBC: a few lines about how you met.", es: "Por confirmar: unas líneas sobre cómo os conocisteis." },
-        image: "", caption: "" },
+        image: "images/story/mg-4446.jpg", focus: "50% 85%", caption: "",
+        // The cities you've lived in, shown in order under this chapter with a line joining them.
+        // Each has a name, the years, a few lines, and up to three small square photos (images/places/).
+        // A photo can be just the file, or { src: "...", focus: "50% 30%" }. "" shows a placeholder.
+        places: [
+          { name: { en: "Edinburgh", es: "Edimburgo" },
+            years: { en: "TBC", es: "Por confirmar" },
+            text: { en: "TBC: your time in Edinburgh.", es: "Por confirmar: vuestra etapa en Edimburgo." },
+            photos: ["", "", ""] },
+          { name: { en: "London / Copenhagen", es: "Londres / Copenhague" },
+            years: { en: "TBC", es: "Por confirmar" },
+            text: { en: "TBC: your time in London and Copenhagen.", es: "Por confirmar: vuestra etapa en Londres y Copenhague." },
+            photos: ["", "", ""] },
+          { name: { en: "Singapore", es: "Singapur" },
+            years: { en: "TBC", es: "Por confirmar" },
+            text: { en: "TBC: your time in Singapore.", es: "Por confirmar: vuestra etapa en Singapur." },
+            photos: ["", "", ""] },
+        ] },
       { title: { en: "The proposal", es: "La pedida" },
         text: { en: "TBC", es: "Por confirmar" },
-        image: "", caption: "" },
-      { title: { en: "Where we are now", es: "Dónde estamos ahora" },
-        text: { en: "TBC", es: "Por confirmar" },
-        image: "", caption: "" },
+        image: "images/story/mg-4226.jpg", focus: "50% 95%", caption: "" },
     ],
+    // Sign-off after the chapters: a photo in an oval, a short line and your names in script.
+    // Set signoff: "" to remove it.
+    signoff: {
+      image: "images/story/mg-4579.jpg", focus: "50% 30%",
+      text: { en: "We can't wait to celebrate with you.", es: "Tenemos muchas ganas de celebrarlo con vosotros." },
+    },
     // Photos for the strip that slowly scrolls left at the bottom (images/gallery/).
-    // Add as many as you like; it loops forever. Empty strings show placeholders.
-    gallery: ["", "", "", ""],
+    // Add as many as you like; it loops forever. Each one is cropped square:
+    // write just the file, or { src: "...", focus: "50% 70%" } to choose the crop.
+    gallery: [
+      { src: "images/gallery/mg-4361.jpg", focus: "50% 55%" },
+      "images/gallery/mg-4435.jpg",
+      { src: "images/gallery/mg-4311.jpg", focus: "50% 60%" },
+      { src: "images/gallery/mg-4689.jpg", focus: "50% 55%" },
+      { src: "images/gallery/mg-4241.jpg", focus: "45% 50%" },
+      { src: "images/gallery/mg-4511.jpg", focus: "50% 45%" },
+      "images/gallery/mg-4207.jpg",
+      { src: "images/gallery/mg-4637.jpg", focus: "50% 70%" },
+      "images/gallery/mg-4258.jpg",
+      { src: "images/gallery/mg-4764.jpg", focus: "50% 45%" },
+      "images/gallery/mg-4479.jpg",
+      { src: "images/gallery/mg-4581.jpg", focus: "50% 55%" },
+      { src: "images/gallery/mg-4250.jpg", focus: "50% 55%" },
+      "images/gallery/mg-4694.jpg",
+      { src: "images/gallery/mg-4621.jpg", focus: "50% 80%" },
+      "images/gallery/mg-4336.jpg",
+      { src: "images/gallery/mg-4736.jpg", focus: "50% 35%" },
+      { src: "images/gallery/mg-4771.jpg", focus: "50% 45%" },
+      { src: "images/gallery/mg-4230.jpg", focus: "50% 70%" },
+      { src: "images/gallery/mg-4314.jpg", focus: "50% 60%" },
+      { src: "images/gallery/mg-4218.jpg", focus: "50% 75%" },
+    ],
     gallerySpeed: 30,   // how fast the strip moves, in pixels per second (bigger = faster)
   },
 

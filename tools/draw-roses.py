@@ -1,7 +1,7 @@
 """Hand-drawn-style English rose clusters for the Home oval (original drawing, generated from shapes).
 
 Run:  python3 tools/draw-roses.py assets/img/decor
-Writes roses-{left,right}-{colour,outline}.svg. Colours are in PALETTES below.
+Writes roses-{left,right}-{colour,outline,burgundy}.svg. Colours are in PALETTES below.
 """
 import math, random, sys
 
@@ -127,10 +127,12 @@ PALETTES = {
     "A": dict(rose="#F6E6E1", heart="#F6E6E1", leaf="#F8F3E6", fill=SAGE, leafFill=SAGE),
     # B: soft pink roses with blush lines, forest-green leaves, a touch of gold at the heart
     "B": dict(rose="#FBEFEA", heart="#C9AE6E", leaf="#EEF0E4", fill="#D4A39C", leafFill="#5E7050"),
+    # C (hannah-design): burgundy roses with blush petal lines and deep sage leaves, for the sage hero
+    "C": dict(rose="#F1D9D4", heart="#F1D9D4", leaf="#DDE3D0", fill="#7A2235", leafFill="#4A5A3A"),
 }
 if __name__ == "__main__":
     out = sys.argv[1]
-    names = {"A": "outline", "B": "colour"}
+    names = {"A": "outline", "B": "colour", "C": "burgundy"}
     for k, pal in PALETTES.items():
         open(f"{out}/roses-left-{names[k]}.svg", "w").write(left_cluster().svg("0 0 300 260", "English roses", pal))
         open(f"{out}/roses-right-{names[k]}.svg", "w").write(right_cluster().svg("0 0 220 200", "English roses", pal))
